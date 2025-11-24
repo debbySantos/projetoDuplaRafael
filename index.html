@@ -3,168 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clube do Livro</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Home - Clube do Livro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <header class="cabecalho-principal">
-        <div class="logo">
-            <h1><a href="#home">Clube do Livro</a></h1>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Clube do Livro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="acervo.html">Acervo</a></li>
+                </ul>
+                <ul class="navbar-nav" id="nav-auth"></ul>
+            </div>
         </div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#acervo">Acervo</a></li>
-                <li><a href="#login">Login</a></li>
-                <li><a href="#cadastro" class="botao botao-nav">Inscreva-se</a></li>
-            </ul>
-        </nav>
-    </header>
+    </nav>
 
-    <main class="container">
-
-        <section id="home" class="secao-pagina">
-            
-            <h2>Em Destaque</h2>
-            <div class="carrossel-container">
-                
-                <div class="carrossel-slide">
-                    <img src="#" alt="Capa do livro do próximo mês">
-                    <h3>Livro do Próximo Mês</h3>
-                    <h4>Título do Livro 1</h4>
-                    <p>Início da leitura: 01/11/2025.</p>
-                </div>
-
-                <div class="carrossel-slide">
-                    <img src="#" alt="Capa do livro do mês atual">
-                    <h3>Livro do Mês Atual</h3>
-                    <h4>Título do Livro 2</h4>
-                    <a href="#comentarios" class="botao">Ver Comentários</a>
-                </div>
-
-                <div class="carrossel-slide">
-                    <img src="#" alt="Capa do livro do mês anterior">
-                    <h3>Livro do Mês Anterior</h3>
-                    <h4>Título do Livro 3</h4>
-                    <a href="#comentarios" class="botao">Ver Comentários</a>
-                </div>
+    <main class="container my-5">
+        <h2 class="text-center mb-4">Em Destaque</h2>
+        
+        <div id="carouselLivros" class="carousel slide card-custom bg-white" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselLivros" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carouselLivros" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselLivros" data-bs-slide-to="2"></button>
             </div>
-
-            <div class="home-inscricao">
-                <h2>Junte-se ao Clube</h2>
-                <p>Faça parte da nossa comunidade de leitores. Crie sua conta gratuitamente.</p>
-                <a href="#cadastro" class="botao botao-grande">Quero me Inscrever</a>
+            <div class="carousel-inner">
+                <div class="carousel-item active" id="slide-proximo">
+                    <div class="p-5 text-center">Carregando Destaques...</div>
+                </div>
+                <div class="carousel-item" id="slide-atual"></div>
+                <div class="carousel-item" id="slide-anterior"></div>
             </div>
-        </section>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselLivros" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselLivros" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded" aria-hidden="true"></span>
+            </button>
+        </div>
 
-        <section id="cadastro" class="secao-pagina">
-            <h2>Cadastro de Membros</h2>
-            <form class="form-container">
-                <div class="form-grupo">
-                    <label for="nome">Nome Completo</label>
-                    <input type="text" id="nome" name="nome" required>
-                </div>
-                <div class="form-grupo">
-                    <label for="email-cadastro">E-mail</label>
-                    <input type="email" id="email-cadastro" name="email" required>
-                </div>
-                <div class="form-grupo">
-                    <label for="senha-cadastro">Senha</label>
-                    <input type="password" id="senha-cadastro" name="senha" required>
-                </div>
-                <button type="submit" class="botao">Criar Conta</button>
-            </form>
-        </section>
 
-        <section id="login" class="secao-pagina">
-            <h2>Login de Membros</h2>
-            <form class="form-container">
-                <div class="form-grupo">
-                    <label for="email-login">E-mail</label>
-                    <input type="email" id="email-login" name="email" required>
-                </div>
-                <div class="form-grupo">
-                    <label for="senha-login">Senha</label>
-                    <input type="password" id="senha-login" name="senha" required>
-                </div>
-                <button type="submit" class="botao">Entrar</button>
-            </form>
-        </section>
+        <div id="area-visitante" class="text-center mt-5 p-5 bg-white rounded shadow-sm">
+            <h3>Junte-se ao Clube</h3>
+            <p>Participe da nossa comunidade e discuta suas leituras favoritas.</p>
+            <a href="cadastro.html" class="btn btn-primary-custom btn-lg mt-2">Quero me Inscrever</a>
+        </div>
 
-        <section id="acervo" class="secao-pagina">
-            <h2>Acervo de Livros Lidos</h2>
-            <p class="aviso-autenticacao">Nota: Esta página é um protótipo. O acesso final será restrito a membros logados.</p>
-            
-            <div class="lista-livros">
-                <div class="lista-livros-item">
-                    <h4>Título do Livro 3 (Mês Anterior)</h4>
-                    <a href="#comentarios" class="botao botao-pequeno">Ver Discussão</a>
-                </div>
-                <div class="lista-livros-item">
-                    <h4>Título do Livro 4 (Mais antigo)</h4>
-                    <a href="#comentarios" class="botao botao-pequeno">Ver Discussão</a>
-                </div>
-                <div class="lista-livros-item">
-                    <h4>Título do Livro 5 (Mais antigo)</h4>
-                    <a href="#comentarios" class="botao botao-pequeno">Ver Discussão</a>
-                </div>
+        <div id="area-membro" class="text-center mt-5 p-5 bg-white rounded shadow-sm d-none">
+            <h3 id="msg-boas-vindas">Bem-vindo de volta!</h3>
+            <p>O acervo já está atualizado. Que tal ver as discussões mais recentes?</p>
+            <div class="d-flex justify-content-center gap-3 mt-3">
+                <a href="acervo.html" class="btn btn-primary-custom btn-lg">Acessar Acervo</a>
             </div>
-        </section>
-
-        <section id="comentarios" class="secao-pagina">
-            <h2>Discussão: Título do Livro</h2>
-            <p class="aviso-autenticacao">Nota: Esta página é um protótipo. O acesso final será restrito a membros logados.</p>
-
-            <div class="sinopse-livro">
-                <h3>Sinopse</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-            </div>
-
-            <div class="area-comentarios">
-                <h3>Deixe seu Comentário</h3>
-                <form class="form-comentario">
-                    <div class="form-grupo">
-                        <label for="comentario-texto">Seu comentário:</label>
-                        <textarea id="comentario-texto" name="comentario" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="botao">Enviar Comentário</button>
-                </form>
-
-                <div class="lista-comentarios">
-                    <h4>Discussão Atual</h4>
-                    
-                    <div class="comentario-item">
-                        <p><strong>Vanessa Melo</strong></p>
-                        <p>Este foi um dos melhores livros que li este ano! A reviravolta no capítulo 10 me pegou de surpresa.</p>
-                        <span class="comentario-data">24 de Outubro, 2025</span>
-                    </div>
-                    
-                    <div class="comentario-item">
-                        <p><strong>João Silva</strong></p>
-                        <p>Achei o começo um pouco lento, mas o desenvolvimento do personagem principal valeu a pena. Recomendo!</p>
-                        <span class="comentario-data">23 de Outubro, 2025</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
 
     </main>
 
-    <footer class="rodape-principal">
-        <p>&copy; 2025 Clube do Livro. Todos os direitos reservados.</p>
-        <p><a href="#cookie-policy">Política de Cookies</a></p>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Clube do Livro. Todos os direitos reservados.</p>
+        </div>
     </footer>
 
-    <div id="banner-cookies">
-        <p>Este site utiliza cookies para garantir que você tenha a melhor experiência. Ao continuar, você concorda com nosso uso de cookies. 
-            <a href="#cookie-policy">Saiba mais</a>.
-        </p>
-        <button id="aceitar-cookies" class="botao botao-pequeno">Aceitar</button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <div id="cookie-banner" class="fixed-bottom bg-dark text-white p-3 d-none" style="z-index: 1050;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-2 mb-md-0 small">
+                Este site utiliza cookies essenciais para garantir que você tenha a melhor experiência 
+                (como manter seu login ativo). Ao continuar, você concorda com nossa política.
+            </p>
+            <button onclick="acceptCookies()" class="btn btn-sm btn-primary-custom ms-md-3">
+                Aceitar e Fechar
+            </button>
+        </div>
     </div>
-
 </body>
 </html>
